@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Multi-Step Signup Form with Slider</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    .progress-bar {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 30px;
+      counter-reset: step;
+    }
+    .progress-step {
+      width: 100%;
+      text-align: center;
+      position: relative;
+      color: gray;
+    }
+    .progress-step::before {
+      content: counter(step);
+      counter-increment: step;
+      width: 30px;
+      height: 30px;
+      border: 2px solid #007bff;
+      display: block;
+      margin: 0 auto 10px auto;
+      border-radius: 50%;
+      background: white;
+      line-height: 30px;
+      font-weight: bold;
+    }
+    .progress-step.active {
+      color: #007bff;
+    }
+    .progress-step.active::before {
+      background: #007bff;
+      color: white;
+    }
+    .form-step {
+      display: none;
+      margin-bottom: 30px;
+    }
+    .form-step.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <h2>Multi-Step Signup Form</h2>
+  <div class="progress-bar">
+    <div class="progress-step active">Personal Info</div>
+    <div class="progress-step">Email & OTP</div>
+    <div class="progress-step">Password</div>
+    <div class="progress-step">Platform</div>
+  </div>
+  
+  <form id="signupForm">
+    <div class="form-step active">
+      <h3>Personal Information</h3>
+      <input type="text" placeholder="First Name" required>
+      <input type="text" placeholder="Last Name" required>
+      <button type="button" onclick="nextStep()">Next</button>
+    </div>
+    <div class="form-step">
+      <h3>Email & OTP</h3>
+      <input type="email" placeholder="Email" required>
+      <input type="text" placeholder="Enter OTP" required>
+      <button type="button" onclick="prevStep()">Previous</button>
+      <button type="button" onclick="nextStep()">Next</button>
+    </div>
+    <div class="form-step">
+      <h3>Password</h3>
+      <input type="password" placeholder="Create Password" required>
+      <button type="button" onclick="prevStep()">Previous</button>
+      <button type="button" onclick="nextStep()">Next</button>
+    </div>
+    <div class="form-step">
+      <h3>Platform</h3>
+      <select required>
+        <option value="">Choose Platform</option>
+        <option value="Facebook">Facebook</option>
+        <option value="YouTube">YouTube</option>
+        <option value="Instagram">Instagram</option>
+        <option value="Twitter">Twitter</option>
+      </select>
+      <button type="button" onclick="prevStep()">Previous</button>
+      <button type="submit">Submit</button>
+    </div>
+  </form>
+  
+  <script>
+    let currentStep = 0;
+    const steps = document.querySelectorAll('.form-step');
+    const progressSteps = document.querySelectorAll('.progress-step');
+
+    function showStep() {
+      steps.forEach((step, idx) => {
+        step.classList.toggle('active', idx === currentStep);
+      });
+      progressSteps.forEach((bar, idx) => {
+        bar.classList.toggle('active', idx === currentStep);
+      });
+    }
+
+    function nextStep() {
+      if (currentStep < steps.length - 1) {
+        currentStep++;
+        showStep();
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 0) {
+        currentStep--;
+        showStep();
+      }
+    }
+
+    document.getElementById('signupForm').onsubmit = function(e) {
+      e.preventDefault();
+      alert('Form Submitted!');
+    };
+  </script>
+</body>
+</html>
